@@ -1,0 +1,87 @@
+/* Làm nền bảng màu trắng, xóa viền ngoài cùng */
+.receipt-table {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+}
+
+/* Xóa cái nền xám xịt của thanh Tiêu đề cột, thêm nét đứt ở dưới */
+.receipt-table .column-header-background {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent black transparent;
+    -fx-border-style: dashed;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* Xóa viền của từng ô Tiêu đề */
+.receipt-table .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* Đổi Font chữ Tiêu đề cho giống máy in hóa đơn */
+.receipt-table .column-header .label {
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+    -fx-font-family: "Monospaced"; /* Font chữ của máy in kim */
+    -fx-font-size: 13px;
+}
+
+/* Từng dòng dữ liệu: Nền trắng, có nét đứt mờ mờ phân cách ở dưới */
+.receipt-table .table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #cccccc transparent;
+    -fx-border-style: dashed;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* Những dòng trống (không có dữ liệu) thì xóa luôn nét đứt cho giấy trắng tinh */
+.receipt-table .table-row-cell:empty {
+    -fx-border-color: transparent;
+}
+
+/* Căn giữa chữ và đổi Font máy in cho từng ô dữ liệu */
+.receipt-table .table-cell {
+    -fx-text-fill: black;
+    -fx-font-family: "Monospaced";
+    -fx-alignment: CENTER;
+    -fx-border-color: transparent;
+}
+/* =======================================================
+   1. ĐỒNG BỘ FONT CHỮ CHO TOÀN BỘ TỜ HÓA ĐƠN
+   ======================================================= */
+.label {
+    -fx-font-family: "Monospaced"; /* Font chữ máy in */
+    -fx-font-size: 14px;
+    -fx-text-fill: black;
+}
+
+/* Ép chữ HÓA ĐƠN to và in đậm lên một chút cho đẹp */
+#hd_lbl_tieuDe {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* =======================================================
+   2. XÓA SỔ THANH CUỘN (SCROLLBAR) KHỎI TABLEVIEW
+   ======================================================= */
+.receipt-table .scroll-bar:horizontal,
+.receipt-table .scroll-bar:vertical {
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-max-width: 0;
+    -fx-max-height: 0;
+    -fx-opacity: 0;
+    -fx-padding: 0;
+}
+
+/* Ẩn luôn cái ô vuông nhỏ nhỏ ở góc giao nhau giữa 2 thanh cuộn */
+.receipt-table .corner {
+    -fx-background-color: transparent;
+}
+
+/* Làm to và bôi đen tên Cửa hàng */
+#ten-cua-hang {
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
+    -fx-text-fill: black;
+}

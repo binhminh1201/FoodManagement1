@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.foodmanagement.MainFormController">
+   <children>
+      <BorderPane prefHeight="600.0" prefWidth="1100.0" stylesheets="@mainform.css">
+         
+         <left>
+            <AnchorPane prefHeight="600.0" prefWidth="220.0" styleClass="nav-form" stylesheets="@mainform.css" BorderPane.alignment="CENTER">
+               <children>
+                  <AnchorPane prefHeight="107.0" prefWidth="220.0" styleClass="header" stylesheets="@mainform.css">
+                     <children>
+                        <Label layoutX="26.0" prefHeight="38.0" prefWidth="194.0" text="               HỆ THỐNG" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="26.0" layoutY="45.0" prefHeight="38.0" prefWidth="194.0" text="      QUẢN LÍ THỰC PHẨM" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+                  <Label layoutX="27.0" layoutY="121.0" text="Chào Mừng " textFill="WHITE">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="username_label" layoutX="106.0" layoutY="121.0" styleClass="profile-label" stylesheets="@mainform.css" text="Tên người dùng" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="27.0" layoutY="155.0" text="Vai Trò" textFill="WHITE">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="role_label" layoutX="110.0" layoutY="155.0" styleClass="profile-label" stylesheets="@mainform.css" text="Vai trò" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  
+                  <Button fx:id="btn_TrangChu" layoutX="33.0" layoutY="201.0" mnemonicParsing="false" onAction="#switchForm" prefHeight="46.0" prefWidth="172.0" styleClass="nav-btn" stylesheets="@mainform.css" text="Trang Chủ" />
+                  <Button fx:id="btn_KhachHang" layoutX="33.0" layoutY="260.0" mnemonicParsing="false" onAction="#switchForm" prefHeight="46.0" prefWidth="172.0" styleClass="nav-btn" stylesheets="@mainform.css" text="Khách Hàng" />
+                  <Button fx:id="btn_SanPhamBayBan" layoutX="35.0" layoutY="320.0" mnemonicParsing="false" onAction="#switchForm" prefHeight="46.0" prefWidth="170.0" styleClass="nav-btn" stylesheets="@mainform.css" text="Sản Phẩm Bày Bán" />
+                  <Button fx:id="btn_TonKho" layoutX="35.0" layoutY="380.0" mnemonicParsing="false" onAction="#switchForm" prefHeight="46.0" prefWidth="170.0" styleClass="nav-btn" stylesheets="@mainform.css" text="Tồn Kho" />
+                  <Button fx:id="btn_NhaCungCap" layoutX="35.0" layoutY="440.0" mnemonicParsing="false" onAction="#switchForm" prefHeight="46.0" prefWidth="170.0" styleClass="nav-btn" stylesheets="@mainform.css" text="Nhà Cung Cấp" />
+                  
+                  <Button fx:id="btn_Thoat" layoutX="15.0" layoutY="527.0" mnemonicParsing="false" onAction="#logout" prefHeight="58.0" prefWidth="66.0" styleClass="logout" stylesheets="@mainform.css">
+                     <graphic>
+                        <ImageView disable="true" fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/log-out.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Label layoutX="90.0" layoutY="546.0" text="Thoát" textFill="#eaeaea">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+         </left>
+
+         <center>
+            <AnchorPane prefHeight="600.0" prefWidth="880.0" BorderPane.alignment="CENTER">
+               <children>
+                  
+                  <AnchorPane fx:id="form_TrangChu" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                     <children>
+                        <AnchorPane prefHeight="160.0" stylesheets="@mainform.css" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+                           <styleClass>
+                              <String fx:value="white-bg" />
+                              <String fx:value="radius" />
+                              <String fx:value="shadow" />
+                           </styleClass>
+                           <children>
+                              <ScrollPane prefHeight="160.0" styleClass="transparent" stylesheets="@mainform.css" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="5.0">
+                                 <content>
+                                    <AnchorPane prefHeight="136.0" prefWidth="1000.0">
+                                       <children>
+                                          <AnchorPane layoutX="10.0" prefHeight="136.0" prefWidth="230.0" styleClass="nav-form" stylesheets="@mainform.css">
+                                             <children>
+                                                <ImageView fitHeight="60.0" fitWidth="60.0" layoutX="14.0" layoutY="38.0" pickOnBounds="true" preserveRatio="true">
+                                                   <image><Image url="@images/customer.png" /></image>
+                                                </ImageView>
+                                                <Label layoutX="140.0" layoutY="100.0" text="Khách Hàng" textFill="WHITE"><font><Font size="14.0" /></font></Label>
+                                                <Label fx:id="dashboard_tongKhachHang" layoutX="180.0" layoutY="14.0" text="0" textFill="WHITE"><font><Font name="System Bold" size="18.0" /></font></Label>
+                                             </children>
+                                          </AnchorPane>
+                                          <AnchorPane layoutX="260.0" prefHeight="136.0" prefWidth="230.0" styleClass="nav-form" stylesheets="@mainform.css">
+                                             <children>
+                                                <ImageView fitHeight="60.0" fitWidth="60.0" layoutX="14.0" layoutY="38.0" pickOnBounds="true" preserveRatio="true">
+                                                   <image><Image url="@images/coin.png" /></image>
+                                                </ImageView>
+                                                <Label layoutX="70.0" layoutY="100.0" text="Doanh Thu Trong Ngày" textFill="WHITE"><font><Font size="14.0" /></font></Label>
+                                                <Label layoutX="180.0" layoutY="14.0" text="0" textFill="WHITE"><font><Font name="System Bold" size="18.0" /></font></Label>
+                                             </children>
+                                          </AnchorPane>
+                                          <AnchorPane layoutX="510.0" prefHeight="136.0" prefWidth="230.0" styleClass="nav-form" stylesheets="@mainform.css">
+                                             <children>
+                                                <Label fx:id="dashboard_tongHetHan" layoutX="180.0" layoutY="14.0" text="0" textFill="WHITE"><font><Font name="System Bold" size="18.0" /></font></Label>
+                                                <Label layoutX="70.0" layoutY="100.0" text="Cảnh Báo Thông Minh" textFill="WHITE"><font><Font size="14.0" /></font></Label>
+                                             </children>
+                                          </AnchorPane>
+                                          <AnchorPane layoutX="760.0" prefHeight="136.0" prefWidth="230.0" styleClass="nav-form" stylesheets="@mainform.css">
+                                             <children>
+                                                <Label layoutX="180.0" layoutY="14.0" text="0" textFill="WHITE"><font><Font name="System Bold" size="18.0" /></font></Label>
+                                                <Label layoutX="100.0" layoutY="100.0" text="Sản Phẩm Đã Bán" textFill="WHITE"><font><Font size="14.0" /></font></Label>
+                                             </children>
+                                          </AnchorPane>
+                                       </children>
+                                    </AnchorPane>
+                                 </content>
+                              </ScrollPane>
+                           </children>
+                        </AnchorPane>
+                        
+                        <AnchorPane prefHeight="390.0" stylesheets="@mainform.css" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0">
+                           <children>
+                              <AnchorPane prefHeight="390.0" prefWidth="410.0" stylesheets="@mainform.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <styleClass>
+                                    <String fx:value="white-bg" />
+                                    <String fx:value="radius" />
+                                    <String fx:value="shadow" />
+                                 </styleClass>
+                                 <children>
+                                    <Label layoutX="136.0" layoutY="14.0" text="Biểu Đồ Khách Hàng">
+                                       <font><Font name="System Bold" size="16.0" /></font>
+                                    </Label>
+                                    <AreaChart layoutX="10.0" layoutY="40.0" prefHeight="330.0" prefWidth="380.0">
+                                      <xAxis><CategoryAxis side="BOTTOM" /></xAxis>
+                                      <yAxis><NumberAxis side="LEFT" /></yAxis>
+                                    </AreaChart>
+                                 </children>
+                              </AnchorPane>
+                              <AnchorPane prefHeight="390.0" prefWidth="410.0" stylesheets="@mainform.css" AnchorPane.bottomAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <styleClass>
+                                    <String fx:value="white-bg" />
+                                    <String fx:value="radius" />
+                                    <String fx:value="shadow" />
+                                 </styleClass>
+                                 <children>
+                                    <Label layoutX="136.0" layoutY="14.0" text="Biểu Đồ Doanh Thu">
+                                       <font><Font name="System Bold" size="16.0" /></font>
+                                    </Label>
+                                    <AreaChart layoutX="10.0" layoutY="40.0" prefHeight="330.0" prefWidth="380.0">
+                                       <xAxis><CategoryAxis side="BOTTOM" /></xAxis>
+                                       <yAxis><NumberAxis side="LEFT" /></yAxis>
+                                    </AreaChart>
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+
+                  <AnchorPane fx:id="form_KhachHang" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                     <children>
+                        <AnchorPane prefHeight="250.0" stylesheets="@mainform.css" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+                           <styleClass><String fx:value="white-bg" /><String fx:value="shadow" /><String fx:value="radius" /></styleClass>
+                           <children>
+                              <TableView fx:id="kh_tableView_sanPham" prefWidth="876.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                <columns>
+                                  <TableColumn fx:id="kh_col_maSanPham" prefWidth="80.0" text="Mã SP" />
+                                  <TableColumn fx:id="kh_col_tenSanPham" prefWidth="120.0" text="Tên Sản Phẩm" />
+                                  <TableColumn fx:id="kh_col_donVi" prefWidth="60.0" text="Đơn Vị" />
+                                  <TableColumn fx:id="kh_col_giaBan" prefWidth="90.0" text="Giá Bán" />
+                                  <TableColumn fx:id="kh_col_trangThai" prefWidth="80.0" text="Trạng Thái" />
+                                  <TableColumn fx:id="kh_col_ngayTao" prefWidth="90.0" text="Ngày Tạo" />
+                                  <TableColumn fx:id="kh_col_tenDanhMuc" prefWidth="100.0" text="Tên Danh Mục" />
+                                  <TableColumn fx:id="kh_col_maNguoiDung" prefWidth="100.0" text="Mã Người Dùng" />
+                                  <TableColumn fx:id="kh_col_soLuong" prefWidth="70.0" text="Số Lượng" />
+                                  <TableColumn fx:id="kh_col_hanSuDung" prefWidth="100.80007324218752" text="Hạn Sử Dụng" />
+                                </columns>
+                              </TableView>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane prefHeight="310.0" stylesheets="@mainform.css" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0">
+                           <styleClass><String fx:value="white-bg" /><String fx:value="shadow" /><String fx:value="radius" /></styleClass>
+                           <children>
+                              <Label layoutX="15.0" layoutY="20.0" text="Tên Khách Hàng" />
+                              <TextField fx:id="kh_txt_tenKhachHang" layoutX="120.0" layoutY="15.0" prefWidth="170.0" promptText="Khách lẻ thì bỏ trống" />
+                              
+                              <Label layoutX="15.0" layoutY="60.0" text="Số Điện Thoại" />
+                              <TextField fx:id="kh_txt_soDienThoai" layoutX="120.0" layoutY="55.0" prefWidth="170.0" promptText="Khách lẻ thì bỏ trống" />
+
+                              <Label layoutX="15.0" layoutY="100.0" text="Danh Mục" />
+                              <ComboBox fx:id="kh_cb_tenDanhMuc" layoutX="120.0" layoutY="95.0" prefWidth="170.0" promptText="Chọn Danh Mục" />
+                              
+                              <Label layoutX="15.0" layoutY="140.0" text="Sản Phẩm" />
+                              <ComboBox fx:id="kh_cb_tenSanPham" layoutX="120.0" layoutY="135.0" prefWidth="170.0" promptText="Chọn Sản Phẩm" />
+
+                              <Label layoutX="15.0" layoutY="180.0" text="Đơn vị" />
+                              <ComboBox fx:id="kh_cb_donVi" layoutX="120.0" layoutY="175.0" prefWidth="170.0" promptText="Chọn Đơn Vị" />
+
+                              <Label layoutX="15.0" layoutY="220.0" text="Số Lượng" />
+                              <TextField fx:id="kh_txt_soLuong" layoutX="120.0" layoutY="215.0" prefWidth="170.0" promptText="Nhập Số Lượng" />
+
+                              <Button fx:id="kh_btn_them" layoutX="20.0" layoutY="260.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="130.0" styleClass="btn" stylesheets="@mainform.css" text="Thêm Giỏ Hàng" />
+                              <Button fx:id="kh_btn_xoa" layoutX="165.0" layoutY="260.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="130.0" styleClass="btn" stylesheets="@mainform.css" text="Xóa Giỏ Hàng" />
+
+                              <TableView fx:id="kh_tableView_gioHang" layoutX="320.0" layoutY="15.0" prefHeight="225.0" prefWidth="520.0" AnchorPane.rightAnchor="15.0">
+                                <columns>
+                                  <TableColumn fx:id="kh_col_gioHang_tenSP" prefWidth="140.0" text="Tên Sản Phẩm" />
+                                  <TableColumn fx:id="kh_col_gioHang_donVi" prefWidth="70.0" text="Đơn vị" />
+                                  <TableColumn fx:id="kh_col_gioHang_soLuong" prefWidth="80.0" text="Số Lượng" />
+                                  <TableColumn fx:id="kh_col_gioHang_giaBan" prefWidth="100.0" text="Giá Bán" />
+                                  <TableColumn fx:id="kh_col_gioHang_thanhTien" prefWidth="127.20001220703125" text="Thành Tiền" />
+                                </columns>
+                              </TableView>
+                              <Button fx:id="kh_btn_xuatHoaDon" layoutX="695.0" layoutY="260.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="150.0" styleClass="btn" stylesheets="@mainform.css" text="XUẤT HÓA ĐƠN" AnchorPane.rightAnchor="15.0" />
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+
+                  <AnchorPane fx:id="form_SanPhamBayBan" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                     <children>
+                        <AnchorPane prefHeight="250.0" stylesheets="@mainform.css" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+                           <styleClass><String fx:value="white-bg" /><String fx:value="shadow" /><String fx:value="radius" /></styleClass>
+                           <children>
+                              <TableView fx:id="spbb_tableView" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <columns>
+                                    <TableColumn fx:id="spbb_col_maSanPham" prefWidth="80.0" text="Mã SP" />
+                                    <TableColumn fx:id="spbb_col_tenSanPham" prefWidth="120.0" text="Tên Sản Phẩm" />
+                                    <TableColumn fx:id="spbb_col_donVi" prefWidth="70.0" text="Đơn Vị" />
+                                    <TableColumn fx:id="spbb_col_giaBan" prefWidth="90.0" text="Giá Bán" />
+                                    <TableColumn fx:id="spbb_col_trangThai" prefWidth="100.0" text="Trạng Thái" />
+                                    <TableColumn fx:id="spbb_col_ngayTao" prefWidth="100.0" text="Ngày Tạo" />
+                                    <TableColumn fx:id="spbb_col_tenDanhMuc" prefWidth="100.0" text="Tên Danh Mục" />
+                                    <TableColumn fx:id="spbb_col_maNguoiDung" prefWidth="100.0" text="Mã Người Dùng" />
+                                    <TableColumn fx:id="spbb_col_soLuong" prefWidth="70.0" text="Số Lượng" />
+                                    <TableColumn fx:id="spbb_col_hanSuDung" prefWidth="100.0" text="Hạn Sử Dụng" />
+                                 </columns>
+                              </TableView>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane prefHeight="310.0" stylesheets="@mainform.css" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0">
+                           <styleClass><String fx:value="white-bg" /><String fx:value="shadow" /><String fx:value="radius" /></styleClass>
+                           <children>
+                              <Label layoutX="30.0" layoutY="40.0" text="Danh Mục" />
+                              <ComboBox fx:id="spbb_cb_maDanhMuc" layoutX="120.0" layoutY="35.0" prefWidth="200.0" promptText="Chọn Tên Danh Mục" />
+                              
+                              <Label layoutX="30.0" layoutY="90.0" text="Sản Phẩm" />
+                              <ComboBox fx:id="spbb_cb_tenSanPham" layoutX="120.0" layoutY="85.0" prefWidth="200.0" promptText="Chọn Sản Phẩm" />
+
+                              <Label layoutX="30.0" layoutY="140.0" text="Đơn vị" />
+                              <ComboBox fx:id="spbb_cb_donVi" layoutX="120.0" layoutY="135.0" prefWidth="200.0" promptText="Chọn Đơn Vị" />
+
+                              <Label layoutX="30.0" layoutY="190.0" text="Số Lượng" />
+                              <TextField fx:id="spbb_txt_soLuong" layoutX="120.0" layoutY="185.0" prefWidth="200.0" promptText="Nhập Số Lượng" />
+
+                              <Button fx:id="spbb_btn_them" layoutX="50.0" layoutY="250.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="150.0" styleClass="btn" stylesheets="@mainform.css" text="Thêm Ra Quầy" />
+                              <Button fx:id="spbb_btn_xoa" layoutX="230.0" layoutY="250.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="150.0" styleClass="btn" stylesheets="@mainform.css" text="Xóa Khỏi Quầy" />
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+
+                  <AnchorPane fx:id="form_TonKho" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                     <children>
+                        <AnchorPane prefHeight="250.0" stylesheets="@mainform.css" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+                           <styleClass><String fx:value="white-bg" /><String fx:value="shadow" /><String fx:value="radius" /></styleClass>
+                           <children>
+                              <TableView fx:id="tk_tableView" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <columns>
+                                    <TableColumn fx:id="tk_col_maSanPham" prefWidth="80.0" text="Mã SP" />
+                                    <TableColumn fx:id="tk_col_tenSanPham" prefWidth="120.0" text="Tên Sản Phẩm" />
+                                    <TableColumn fx:id="tk_col_donVi" prefWidth="70.0" text="Đơn Vị" />
+                                    <TableColumn fx:id="tk_col_giaNhap" prefWidth="100.0" text="Giá Nhập" />
+                                    <TableColumn fx:id="tk_col_giaBan" prefWidth="100.0" text="Giá Bán" />
+                                    <TableColumn fx:id="tk_col_soLuong" prefWidth="80.0" text="Số Lượng" />
+                                    <TableColumn fx:id="tk_col_maDanhMuc" prefWidth="90.0" text="Mã Danh Mục" />
+                                    <TableColumn fx:id="tk_col_tenDanhMuc" prefWidth="100.0" text="Tên Danh Mục" />
+                                    <TableColumn fx:id="tk_col_maNguoiDung" prefWidth="100.0" text="Mã Người Dùng" />
+                                    <TableColumn fx:id="tk_col_ngayTao" prefWidth="90.0" text="Ngày Tạo" />
+                                    <TableColumn fx:id="tk_col_hanSuDung" prefWidth="100.0" text="Hạn Sử Dụng" />
+                                 </columns>
+                              </TableView>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane prefHeight="310.0" stylesheets="@mainform.css" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0">
+                           <styleClass><String fx:value="white-bg" /><String fx:value="shadow" /><String fx:value="radius" /></styleClass>
+                           <children>
+                              <Label layoutX="30.0" layoutY="30.0" text="Danh Mục" />
+                              <ComboBox fx:id="tk_cb_tenDanhMuc" layoutX="120.0" layoutY="25.0" prefWidth="200.0" promptText="Chọn Tên Danh Mục" />
+                              
+                              <Label layoutX="30.0" layoutY="80.0" text="Sản Phẩm" />
+                              <ComboBox fx:id="tk_cb_tenSanPham" layoutX="120.0" layoutY="75.0" prefWidth="200.0" promptText="Chọn Sản Phẩm" />
+
+                              <Label layoutX="30.0" layoutY="130.0" text="Đơn vị" />
+                              <ComboBox fx:id="tk_cb_donVi" layoutX="120.0" layoutY="125.0" prefWidth="200.0" promptText="Chọn Đơn Vị" />
+
+                              <Label layoutX="30.0" layoutY="180.0" text="Số Lượng" />
+                              <TextField fx:id="tk_txt_soLuong" layoutX="120.0" layoutY="175.0" prefWidth="200.0" promptText="Nhập Số Lượng Nhập" />
+
+                              <Label layoutX="450.0" layoutY="30.0" text="Giá Nhập" />
+                              <TextField fx:id="tk_txt_giaNhap" layoutX="520.0" layoutY="25.0" prefWidth="200.0" promptText="Nhập Giá Nhập Mặc Định" />
+
+                              <Label layoutX="450.0" layoutY="80.0" text="Giá Bán" />
+                              <TextField fx:id="tk_txt_giaBan" layoutX="520.0" layoutY="75.0" prefWidth="200.0" promptText="Nhập Giá Bán Mặc Định" />
+
+                              <Button fx:id="tk_btn_them" layoutX="50.0" layoutY="250.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="150.0" styleClass="btn" stylesheets="@mainform.css" text="Nhập Kho" />
+                              <Button fx:id="tk_btn_xoa" layoutX="230.0" layoutY="250.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="150.0" styleClass="btn" stylesheets="@mainform.css" text="Xóa Khỏi Kho" />
+                              <Button fx:id="tk_btn_sua" layoutX="450.0" layoutY="250.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0" styleClass="btn" stylesheets="@mainform.css" text="Sửa Thông Tin Sản Phẩm" />
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane fx:id="form_NhaCungCap" layoutX="10.0" layoutY="10.0" prefHeight="586.0" prefWidth="917.0">
+                     <children>
+                        <AnchorPane layoutY="4.0" prefHeight="246.0" prefWidth="882.0" stylesheets="@mainform.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="36.0" AnchorPane.topAnchor="4.0">
+                           <styleClass>
+                              <String fx:value="white-bg" />
+                              <String fx:value="shadow" />
+                              <String fx:value="radius" />
+                           </styleClass>
+                           <children>
+                              <TableView fx:id="ncc_tableView" layoutX="-1.6" layoutY="-0.8" prefHeight="247.0" prefWidth="884.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="-2.0" AnchorPane.rightAnchor="-1.0" AnchorPane.topAnchor="-1.0">
+                                 <columns>
+                                    <TableColumn fx:id="ncc_col_tenNCC" prefWidth="152.79998779296875" text="Tên Nhà Cung Cấp" />
+                                    <TableColumn fx:id="ncc_col_maNCC" prefWidth="153.60000610351562" text="Mã Nhà Cung Cấp" />
+                                    <TableColumn fx:id="ncc_col_sdt" prefWidth="165.5999755859375" text="Số Điện Thoại" />
+                                    <TableColumn fx:id="ncc_col_diaChi" prefWidth="185.59994506835938" text="Địa Chỉ" />
+                                    <TableColumn fx:id="ncc_col_maNguoiDung" prefWidth="230.40008544921875" text="Mã Người Dùng" />
+                                 </columns>
+                              </TableView>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane layoutY="265.0" prefHeight="306.0" prefWidth="882.0" stylesheets="@mainform.css" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="35.0">
+                           <styleClass>
+                              <String fx:value="white-bg" />
+                              <String fx:value="shadow" />
+                              <String fx:value="radius" />
+                           </styleClass>
+                           <children>
+                              <Label layoutX="15.0" layoutY="20.0" prefHeight="18.0" prefWidth="106.0" text="Tên Nhà Cung Cấp" />
+                              <Label layoutX="15.0" layoutY="70.0" prefHeight="18.0" prefWidth="60.0" text="Danh Mục" />
+                              <ComboBox fx:id="ncc_cb_danhMuc" layoutX="120.0" layoutY="65.0" prefWidth="170.0" promptText="Chọn Danh Mục" />
+                              <Label layoutX="15.0" layoutY="120.0" prefHeight="18.0" prefWidth="87.0" text="Tên Sản Phẩm" />
+                              <ComboBox fx:id="ncc_cb_tenSP" layoutX="120.0" layoutY="115.0" prefWidth="170.0" promptText="Chọn Tên Sản Phẩm" />
+                              <Label layoutX="15.0" layoutY="170.0" text="Đơn vị" />
+                              <ComboBox fx:id="ncc_cb_donVi" layoutX="120.0" layoutY="165.0" prefWidth="170.0" promptText="Chọn Đơn Vị" />
+                              <Label layoutX="15.0" layoutY="220.0" text="Số Lượng" />
+                              <TextField fx:id="ncc_txt_soLuong" layoutX="120.0" layoutY="215.0" prefWidth="170.0" promptText="Nhập Số Lượng" />
+                              <Button fx:id="ncc_btn_nhapHang" layoutX="32.0" layoutY="260.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="130.0" styleClass="btn" stylesheets="@mainform.css" text="Nhập Hàng" />
+                              <Button fx:id="ncc_btn_xoaHang" layoutX="225.0" layoutY="260.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="142.0" styleClass="btn" stylesheets="@mainform.css" text="Xóa Hàng" />
+                              <TableView fx:id="nhap_tableView_gioHang" layoutX="320.0" layoutY="15.0" prefHeight="225.0" prefWidth="520.0" AnchorPane.rightAnchor="15.0">
+                                 <columns>
+                                    <TableColumn fx:id="nhap_col_tenSP" prefWidth="130.39996945858002" text="Tên Sản Phẩm" />
+                                    <TableColumn fx:id="nhap_col_donVi" prefWidth="85.59994506835938" text="Đơn vị" />
+                                    <TableColumn fx:id="nhap_col_soLuong" prefWidth="84.0" text="Số Lượng" />
+                                    <TableColumn fx:id="nhap_col_giaNhap" prefWidth="95.199951171875" text="Đơn Giá" />
+                                    <TableColumn fx:id="nhap_col_thanhTien" prefWidth="123.20004272460938" text="Thành Tiền" />
+                                 </columns>
+                              </TableView>
+                              <Button fx:id="ncc_btn_xuatPhieuNhap" layoutX="695.0" layoutY="260.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="150.0" styleClass="btn" stylesheets="@mainform.css" text="XUẤT PHIẾU NHẬP" AnchorPane.rightAnchor="32.200000000000045" />
+                              <ComboBox fx:id="ncc_cb_tenNCC" layoutX="121.0" layoutY="16.0" prefWidth="170.0" promptText="Chọn Nhà Cung Cấp" />
+                              <Button fx:id="ncc_btn_suaThongTin" layoutX="443.0" layoutY="260.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="164.0" styleClass="btn" stylesheets="@mainform.css" text="Sửa Thông Tin " />
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+                  
+               </children>
+            </AnchorPane>
+         </center>
+      </BorderPane>
+   </children>
+</StackPane>
